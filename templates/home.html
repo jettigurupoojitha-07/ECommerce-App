@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>E-Commerce Store</h1>
+
+<a href="/register">Register</a>
+<a href="/login">Login</a>
+<a href="/cart">Cart</a>
+<a href="/orders">Orders</a>
+<a href="/logout">Logout</a>
+
+<hr>
+
+<form method="GET">
+
+    <input type="text"
+           name="search"
+           placeholder="Search Product">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<hr>
+
+{% for product in products %}
+
+<h3>{{ product.name }}</h3>
+
+<p>₹{{ product.price }}</p>
+
+<a href="/add_to_cart/{{ product.id }}">
+    Add To Cart
+</a>
+
+<br><br>
+
+<a href="/delete_product/{{ product.id }}">
+    Delete Product
+</a>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
